@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PomoDojo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-default">
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <button class="header-btn" id="menuBtn" title="Settings">☰</button>
+        <button class="header-btn compact-toggle" id="compactToggle" title="Expand">⤢</button>
+      </div>
+      <div class="app-title">PomoDojo</div>
+      <div class="header-right">
+        <button class="header-btn" id="minimizeBtn" title="Minimize">−</button>
+        <button class="header-btn" id="closeBtn" title="Close">×</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Play/Pause Button for Compact -->
+      <div class="play-button-container">
+        <button class="play-button" id="playPauseBtn">
+          <svg id="playIcon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="pauseIcon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+            <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Circular Timer -->
+      <div class="timer-circle-container">
+        <svg class="timer-circle" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet">
+          <circle class="circle-bg" cx="60" cy="60" r="54"></circle>
+          <circle class="circle-progress" id="circleProgress" 
+                  cx="60" cy="60" r="54"
+                  stroke-dasharray="339.292"
+                  stroke-dashoffset="0"
+                  transform="rotate(-90 60 60)"></circle>
+        </svg>
+        <div class="timer-content">
+          <div class="time-display" id="timeDisplay">25:00</div>
+          <div class="timer-label" id="timerLabel">POMODORO</div>
+          <div class="progress-line-container">
+            <div class="progress-line" id="progressLine"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skip Button for Compact -->
+      <button class="compact-skip-btn" id="compactSkipBtn" title="Skip">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-left">
+        <span class="session-counter">
+          <span id="sessionCurrent">1</span>/<span id="sessionTotal">4</span>
+          <span class="session-count">(<span id="sessionsCompleted">0</span>)</span>
+        </span>
+        <button class="reset-btn" id="resetBtn">Reset</button>
+      </div>
+      <div class="footer-right">
+        <button class="icon-btn" id="compactBtnFooter" title="Compact Mode">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="skipBtn" title="Skip">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/>
+          </svg>
+        </button>
+        <div class="volume-control">
+          <button class="icon-btn" id="soundBtn" title="Volume">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+            </svg>
+          </button>
+          <div class="volume-slider-container" id="volumeSliderContainer">
+            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+            <span class="volume-value" id="volumeValue">70%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settingsPanel">
+      <div class="settings-header">
+        <button class="back-btn" id="backBtn">‹</button>
+        <div class="settings-title">Settings</div>
+        <div style="width: 36px;"></div>
+      </div>
+
+      <div class="settings-content">
+        <!-- Themes Section -->
+        <div class="settings-section">
+          <div class="section-title">Themes</div>
+          <div class="theme-list">
+            <div class="theme-item theme-default active" data-theme="default">
+              <span class="theme-name">Default (Green)</span>
+            </div>
+            <div class="theme-item theme-blue" data-theme="blue">
+              <span class="theme-name">Blue</span>
+            </div>
+            <div class="theme-item theme-purple" data-theme="purple">
+              <span class="theme-name">Purple</span>
+            </div>
+            <div class="theme-item theme-red" data-theme="red">
+              <span class="theme-name">Red</span>
+            </div>
+            <div class="theme-item theme-orange" data-theme="orange">
+              <span class="theme-name">Orange</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timer Settings Section -->
+        <div class="settings-section">
+          <div class="section-title">Timer Duration (Minutes)</div>
+          <div class="timer-settings">
+            <div class="timer-setting-row">
+              <span class="timer-setting-label">Pomodoro</span>
+              <input type="number" class="timer-setting-input" id="pomodoroInput" min="1" max="60" value="25">
+            </div>
+            <div class="timer-setting-row">
+              <span class="timer-setting-label">Short Break</span>
+              <input type="number" class="timer-setting-input" id="shortBreakInput" min="1" max="60" value="5">
+            </div>
+            <div class="timer-setting-row">
+              <span class="timer-setting-label">Long Break</span>
+              <input type="number" class="timer-setting-input" id="longBreakInput" min="1" max="60" value="15">
+            </div>
+          </div>
+        </div>
+        <button id="testSoundBtn" class="save-btn" style="margin-top: 10px; background: #3498db;">Test Sound</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
